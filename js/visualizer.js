@@ -164,7 +164,9 @@
   function initialize() {
     if (state.initialized) return true;
 
-    const canvas = document.getElementById("visualizer");
+    const canvas =
+        document.getElementById("visualizerCanvas") ||
+        document.getElementById("visualizer");
 
     if (!canvas) {
       console.warn("[NEXUS Visualizer] Canvas not found.");
