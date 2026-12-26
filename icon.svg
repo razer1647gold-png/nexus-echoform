@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512"
+     width="512"
+     height="512">
+
+  <defs>
+    <radialGradient id="background" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#211633"/>
+      <stop offset="60%" stop-color="#100d1b"/>
+      <stop offset="100%" stop-color="#07060c"/>
+    </radialGradient>
+
+    <radialGradient id="core" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#fff3d5"/>
+      <stop offset="18%" stop-color="#e8c995"/>
+      <stop offset="42%" stop-color="#bd91ff"/>
+      <stop offset="72%" stop-color="#7545c9"/>
+      <stop offset="100%" stop-color="#321b5c"/>
+    </radialGradient>
+
+    <linearGradient id="orbit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe7b4"/>
+      <stop offset="48%" stop-color="#b78aff"/>
+      <stop offset="100%" stop-color="#6940ae"/>
+    </linearGradient>
+
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="13" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#background)"/>
+
+  <circle cx="256" cy="256" r="172"
+          fill="none"
+          stroke="#a477f5"
+          stroke-opacity=".09"
+          stroke-width="2"/>
+
+  <g transform="rotate(-28 256 256)" filter="url(#softGlow)">
+    <ellipse cx="256" cy="256" rx="185" ry="83"
+             fill="none"
+             stroke="url(#orbit)"
+             stroke-width="5"
+             opacity=".85"/>
+  </g>
+
+  <g transform="rotate(48 256 256)">
+    <ellipse cx="256" cy="256" rx="153" ry="104"
+             fill="none"
+             stroke="#d9bdff"
+             stroke-width="2"
+             stroke-opacity=".38"/>
+  </g>
+
+  <circle cx="256" cy="256" r="105"
+          fill="#a477f5"
+          opacity=".22"
+          filter="url(#glow)"/>
+
+  <path d="M256 147
+           C301 150 354 197 355 247
+           C356 292 324 344 274 357
+           C223 370 168 335 157 285
+           C145 233 182 165 229 151
+           C239 148 248 146 256 147Z"
+        fill="url(#core)"
+        filter="url(#softGlow)"/>
+
+  <path d="M202 210
+           C225 176 274 171 302 197
+           C323 216 325 245 305 263
+           C285 282 256 272 238 295
+           C220 318 188 300 184 272
+           C181 248 187 229 202 210Z"
+        fill="#fff0d4"
+        opacity=".17"/>
+
+  <path d="M188 267
+           C220 299 249 314 286 295
+           C318 279 333 244 322 216"
+        fill="none"
+        stroke="#fff1d4"
+        stroke-width="5"
+        stroke-linecap="round"
+        opacity=".65"/>
+
+  <circle cx="256" cy="256" r="12"
+          fill="#fff1d7"
+          filter="url(#glow)"/>
+
+  <circle cx="409" cy="196" r="8"
+          fill="#f4d7a4"
+          filter="url(#softGlow)"/>
+
+  <circle cx="115" cy="316" r="5"
+          fill="#c7a4ff"
+          filter="url(#softGlow)"/>
+
+  <circle cx="335" cy="103" r="4"
+          fill="#fff0d4"/>
+
+</svg>
