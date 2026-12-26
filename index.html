@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080710">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NEXUS">
+  <meta name="description" content="NEXUS ECHOFORM — Music becomes an environment.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <title>NEXUS — ECHOFORM</title>
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-symbol">✳</span>
+        <span>NEXUS <small>ECHOFORM</small></span>
+      </div>
+      <button class="icon-button" id="libraryButton" aria-label="Open music library">⌕</button>
+    </header>
+
+    <section class="experience" id="homeScreen">
+      <div class="eyebrow">YOUR PERSONAL SOUND UNIVERSE</div>
+
+      <div class="orb-stage" id="orbStage">
+        <canvas id="visualizer" aria-label="Live audio visualization"></canvas>
+        <div class="orb">
+          <div class="orb-core"></div>
+          <div class="orb-shine"></div>
+        </div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="orb-caption">RESONANCE CORE</div>
+      </div>
+
+      <div class="track-info">
+        <div class="track-label">NOW RESONATING</div>
+        <h1 id="trackTitle">Enter your sound</h1>
+        <p id="artistName">Your universe is waiting.</p>
+      </div>
+
+      <div class="progress-area">
+        <input id="seekBar" type="range" min="0" max="100" value="0" aria-label="Seek through track">
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="icon-button" id="shuffleButton" aria-label="Shuffle">⤨</button>
+        <button class="icon-button large" id="previousButton" aria-label="Previous track">Ⅱ‹</button>
+        <button class="play-button" id="playButton" aria-label="Play">▶</button>
+        <button class="icon-button large" id="nextButton" aria-label="Next track">›Ⅱ</button>
+        <button class="icon-button" id="repeatButton" aria-label="Repeat">⟳</button>
+      </div>
+
+      <div class="lower-panel">
+        <div>
+          <span class="panel-label">SOUND ENVIRONMENT</span>
+          <strong id="environmentName">Dreamscape</strong>
+        </div>
+        <button class="studio-button" id="studioButton">AUDIO STUDIO ↗</button>
+      </div>
+    </section>
+
+    <section class="library-screen hidden" id="libraryScreen">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">YOUR COLLECTION</div>
+          <h2>Sound Galaxy</h2>
+        </div>
+        <button class="studio-button" id="importButton">＋ IMPORT</button>
+      </div>
+      <input type="file" id="musicInput" accept="audio/*" multiple hidden>
+      <div id="trackList" class="track-list">
+        <p class="empty-state">Your galaxy is empty. Import your first music.</p>
+      </div>
+      <button class="back-button" id="homeButton">← BACK TO ECHOFORM</button>
+    </section>
+
+    <section class="studio-screen hidden" id="studioScreen">
+      <div class="eyebrow">SHAPE YOUR SOUND</div>
+      <h2>Audio Laboratory</h2>
+      <p class="studio-description">Your sound, your atmosphere. More controls are coming.</p>
+      <div class="studio-card">
+        <span class="panel-label">AUDIO EXPERIENCE</span>
+        <strong>Immersive listening</strong>
+        <p>Live sound visualization will respond to the music you play.</p>
+      </div>
+      <button class="back-button" id="studioBackButton">← BACK TO ECHOFORM</button>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-button active" data-screen="home">⌂<span>HOME</span></button>
+      <button class="nav-button" data-screen="library">◉<span>GALAXY</span></button>
+      <button class="nav-center" data-screen="home" aria-label="Home">✳</button>
+      <button class="nav-button" data-screen="studio">◈<span>STUDIO</span></button>
+      <button class="nav-button" data-screen="settings">⚙<span>SETTINGS</span></button>
+    </nav>
+  </main>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <script src="js/visualizer.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
