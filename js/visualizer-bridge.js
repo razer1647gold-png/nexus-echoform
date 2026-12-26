@@ -1,28 +1,20 @@
 /* ============================================================
    NEXUS ECHOFORM
-   Visualizer compatibility and startup bridge
+   Visualizer startup bridge
    ============================================================ */
 
 "use strict";
 
 (() => {
-  const visualizer = window.NexusVisualizer;
-  const audio = window.NexusAudio;
+  function startVisualizer() {
+    const visualizer = window.NexusVisualizer;
+    const audio = window.NexusAudio;
 
-  if (!visualizer) {
-    console.error("[ECHOFORM] Visualizer module is missing.");
-    return;
-  }
+    if (!visualizer) {
+      console.error("[ECHOFORM] Visualizer module is missing.");
+      return;
+    }
 
-  // Compatibility with the existing audio engine.
-  if (typeof visualizer.setActive !== "function") {
-    visualizer.setActive = function (active) {
-      this.active = Boolean(active);
-    };
-  }
-
-  // Start the visualizer after the page elements exist.
-  const start = () => {
     const canvas =
       document.getElementById("visualizerCanvas") ||
       document.getElementById("visualizer");
@@ -32,9 +24,20 @@
       return;
     }
 
-    visualizer.init(canvas);
+    // The visualizer module expects this exact canvas ID.
+    if (canvas.id !== "visualizer") {
+      canvas.id = "visualizer";
+    }
 
-    // Connect an analyser if the audio engine is already ready.
+    // Initialize the existing visualizer.
+    const initialized = visualizer.init();
+
+    if (!initialized) {
+      console.error("[ECHOFORM] Visualizer initialization failed.");
+      return;
+    }
+
+    // Connect the analyser if the audio graph already exists.
     const analyser = audio?.getAnalyser?.();
 
     if (analyser) {
@@ -42,13 +45,13 @@
     }
 
     console.info("[ECHOFORM] Visualizer bridge ready.");
-  };
+  }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, {
+    document.addEventListener("DOMContentLoaded", startVisualizer, {
       once: true
     });
   } else {
-    start();
+    startVisualizer();
   }
 })();
