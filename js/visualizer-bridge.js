@@ -1,43 +1,33 @@
 "use strict";
 
 (() => {
-  function startVisualizer() {
+  function start() {
     const visualizer = window.NexusVisualizer;
-
-    if (!visualizer) {
-      console.error("Visualizer module missing.");
-      return;
-    }
 
     const canvas =
       document.getElementById("visualizerCanvas") ||
       document.getElementById("visualizer");
 
-    if (!canvas) {
-      console.error("Visualizer canvas missing.");
+    if (!visualizer || !canvas) {
+      console.error("[ECHOFORM] Visualizer or canvas missing.");
       return;
     }
 
-    // The visualizer requires this exact ID.
     canvas.id = "visualizer";
 
-    const initialized = visualizer.init();
-
-    if (!initialized) {
-      console.error("Visualizer initialization failed.");
+    if (!visualizer.init()) {
+      console.error("[ECHOFORM] Visualizer failed to initialize.");
       return;
     }
 
-    console.log("NEXUS ECHOFORM visualizer ready.");
+    console.log("[ECHOFORM] Visualizer ready.");
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      startVisualizer,
-      { once: true }
-    );
+    document.addEventListener("DOMContentLoaded", start, {
+      once: true
+    });
   } else {
-    startVisualizer();
+    start();
   }
 })();
